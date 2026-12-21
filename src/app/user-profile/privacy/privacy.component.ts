@@ -3,7 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms'
 import { TranslateModule } from '@ngx-translate/core'
 
 import { ButtonModule } from 'primeng/button'
-import { InputSwitchModule } from 'primeng/inputswitch'
+import { ToggleSwitchModule } from 'primeng/toggleswitch'
 import { TooltipModule } from 'primeng/tooltip'
 
 import { UserService } from '@onecx/angular-integration-interface'
@@ -14,7 +14,7 @@ import { UserService } from '@onecx/angular-integration-interface'
 @Component({
   selector: 'app-privacy',
   standalone: true,
-  imports: [ButtonModule, InputSwitchModule, ReactiveFormsModule, TranslateModule, TooltipModule],
+  imports: [ButtonModule, ReactiveFormsModule, ToggleSwitchModule, TranslateModule, TooltipModule],
   templateUrl: './privacy.component.html'
 })
 export class PrivacyComponent implements OnInit, OnChanges {

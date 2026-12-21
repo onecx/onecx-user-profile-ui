@@ -11,7 +11,6 @@ import { ButtonModule } from 'primeng/button'
 import { FloatLabelModule } from 'primeng/floatlabel'
 import { InputGroupModule } from 'primeng/inputgroup'
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon'
-import { InputSwitchModule } from 'primeng/inputswitch'
 import { InputTextModule } from 'primeng/inputtext'
 import { MessageModule } from 'primeng/message'
 import { RippleModule } from 'primeng/ripple'
@@ -50,7 +49,6 @@ import { UserPermissionsAdminComponent } from './user-permissions-admin/user-per
     FloatLabelModule,
     InputGroupModule,
     InputGroupAddonModule,
-    InputSwitchModule,
     InputTextModule,
     MessageModule,
     RippleModule,
