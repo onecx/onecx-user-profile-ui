@@ -1,4 +1,13 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, ChangeDetectionStrategy } from '@angular/core'
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnChanges,
+  OnInit,
+  Output
+} from '@angular/core'
 import { AsyncPipe } from '@angular/common'
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms'
 import { TranslateModule, TranslateService } from '@ngx-translate/core'
@@ -35,6 +44,9 @@ import { ColorScheme, MenuMode } from 'src/app/shared/generated'
   templateUrl: './layout-theme.component.html'
 })
 export class LayoutThemeComponent implements OnInit, OnChanges {
+  private readonly userService = inject(UserService)
+  private readonly translate = inject(TranslateService)
+
   @Input() colorScheme: ColorScheme | undefined
   @Input() menuMode: MenuMode | undefined
   @Output() colorSchemeChange = new EventEmitter<ColorScheme>()
@@ -50,10 +62,7 @@ export class LayoutThemeComponent implements OnInit, OnChanges {
   public menuModeOptions$: Observable<SelectItem[]> = of([])
   public colorSchemeOptions$: Observable<SelectItem[]> = of([])
 
-  constructor(
-    private readonly userService: UserService,
-    private readonly translate: TranslateService
-  ) {
+  constructor() {
     this.formGroup = new FormGroup({
       menuMode: new FormControl({ value: null, disabled: true }),
       colorScheme: new FormControl({ value: null, disabled: true }),
