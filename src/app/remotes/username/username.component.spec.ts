@@ -1,10 +1,11 @@
 import { TestBed, waitForAsync } from '@angular/core/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { ReplaySubject, firstValueFrom } from 'rxjs'
+import { TranslateService } from '@ngx-translate/core'
 
-import { REMOTE_COMPONENT_CONFIG, RemoteComponentConfig, TranslationConnectionService } from '@onecx/angular-utils'
 import { UserService } from '@onecx/angular-integration-interface'
 import { UserServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
+import { REMOTE_COMPONENT_CONFIG, RemoteComponentConfig, TranslationConnectionService } from '@onecx/angular-utils'
 import { UserProfile } from '@onecx/integration-interface'
 
 import { OneCXUsernameComponent } from './username.component'
@@ -36,21 +37,20 @@ describe('OneCXUsernameComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [
-        OneCXUsernameComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [OneCXUsernameComponent],
       providers: [
         provideUserServiceMock(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: TranslationConnectionService, useValue: {} },
         { provide: REMOTE_COMPONENT_CONFIG, useValue: rcConfigSubject }
       ]
     }).compileComponents()
 
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     mockUserService = TestBed.inject(UserService) as unknown as UserServiceMock
     mockUserService.profile$.publish(profile)
   }))

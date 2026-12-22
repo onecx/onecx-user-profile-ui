@@ -2,9 +2,10 @@ import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 
 import { UserService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { PrivacyComponent } from './privacy.component'
 
@@ -29,15 +30,17 @@ describe('PrivacyComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        PrivacyComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [PrivacyComponent],
+      schemas: [NO_ERRORS_SCHEMA],
+      providers: [
+        provideHttpClientTesting(),
+        provideHttpClient(),
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
-      providers: [provideHttpClientTesting(), provideHttpClient(), { provide: UserService, useValue: mockUserService }]
+        }),
+        { provide: UserService, useValue: mockUserService }
+      ]
     })
       .overrideComponent(PrivacyComponent, {
         set: {
@@ -46,6 +49,9 @@ describe('PrivacyComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
   }))
 
   beforeEach(() => {

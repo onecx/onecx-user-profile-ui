@@ -5,7 +5,6 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { FormBuilder } from '@angular/forms'
 import { of, ReplaySubject, Subject, throwError } from 'rxjs'
 import { TranslateService } from '@ngx-translate/core'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 
 import { ParametersService, PortalMessageService, UserService } from '@onecx/angular-integration-interface'
 import { REMOTE_COMPONENT_CONFIG, RemoteComponentConfig } from '@onecx/angular-utils'
@@ -19,6 +18,7 @@ import {
 
 import { UserProfileAPIService, UserProfile } from 'src/app/shared/generated'
 import { OneCXLanguageSwitchComponent } from './language-switch.component'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 const mockProfile: UserProfile = {
   id: '123',
@@ -55,31 +55,26 @@ describe('OneCXLanguageSwitchComponent', () => {
 
   beforeEach(async () => {
     rcConfigSubject = new ReplaySubject(1)
-    const translateServiceSpy = jasmine.createSpyObj('TranslateService', ['getBrowserLang', 'use'])
 
     await TestBed.configureTestingModule({
-      imports: [
-        OneCXLanguageSwitchComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [OneCXLanguageSwitchComponent],
       providers: [
         FormBuilder,
         UserService,
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: TranslateService, useValue: translateServiceSpy },
         provideConfigurationServiceMock(),
         provideUserServiceMock(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: Location, useValue: locationSpy },
         { provide: REMOTE_COMPONENT_CONFIG, useValue: rcConfigSubject }
       ]
     })
       .overrideComponent(OneCXLanguageSwitchComponent, {
         set: {
-          imports: [TranslateTestingModule],
           providers: [
             { provide: UserProfileAPIService, useValue: userApiService },
             { provide: PortalMessageService, useValue: msgServiceSpy },
@@ -89,6 +84,8 @@ describe('OneCXLanguageSwitchComponent', () => {
       })
       .compileComponents()
 
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     configService = TestBed.inject(ConfigurationServiceMock)
     userService = TestBed.inject(UserServiceMock)
 

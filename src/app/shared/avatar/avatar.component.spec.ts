@@ -2,11 +2,12 @@ import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed, fakeAsync, waitForAsync } from '@angular/core/testing'
 import { HttpErrorResponse, HttpEventType, HttpHeaders, provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 import { NgxImageCompressService } from 'ngx-image-compress'
+import { TranslateService } from '@ngx-translate/core'
 import { of, throwError } from 'rxjs'
 
 import { AppStateService, PortalMessageService, UserService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { RefType, UserAvatarAdminAPIService, UserAvatarAPIService } from 'src/app/shared/generated'
 import { environment } from 'src/environments/environment'
@@ -50,17 +51,15 @@ describe('AvatarComponent', () => {
     mockAppStateService = new MockAppStateService()
 
     TestBed.configureTestingModule({
-      imports: [
-        AvatarComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('/src/assets/i18n/de.json'),
-          en: require('/src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [AvatarComponent],
       schemas: [NO_ERRORS_SCHEMA],
       providers: [
         provideHttpClientTesting(),
         provideHttpClient(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: UserService, useValue: userServiceSpy },
         { provide: UserAvatarAPIService, useValue: avatarMeSpy },
         { provide: UserAvatarAdminAPIService, useValue: avatarAdminSpy },
@@ -76,6 +75,9 @@ describe('AvatarComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
   }))
 
   beforeEach(() => {

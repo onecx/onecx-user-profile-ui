@@ -1,14 +1,14 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core'
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { NO_ERRORS_SCHEMA } from '@angular/core'
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
+import { TranslateService } from '@ngx-translate/core'
 
 import { UserService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { UserProfileAccountSettingsLayoutAndThemeSettings } from '@onecx/integration-interface'
 
 import { ColorScheme, MenuMode } from 'src/app/shared/generated'
-
 import { LayoutThemeComponent } from './layout-theme.component'
 
 describe('LayoutThemeComponent', () => {
@@ -33,15 +33,17 @@ describe('LayoutThemeComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        LayoutThemeComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [LayoutThemeComponent],
+      schemas: [NO_ERRORS_SCHEMA],
+      providers: [
+        provideHttpClientTesting(),
+        provideHttpClient(),
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
-      providers: [provideHttpClientTesting(), provideHttpClient(), { provide: UserService, useValue: mockUserService }]
+        }),
+        { provide: UserService, useValue: mockUserService }
+      ]
     })
       .overrideComponent(LayoutThemeComponent, {
         set: {
@@ -51,6 +53,8 @@ describe('LayoutThemeComponent', () => {
       })
       .compileComponents()
 
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     mockUserService.hasPermission.and.returnValue(true)
   }))
 

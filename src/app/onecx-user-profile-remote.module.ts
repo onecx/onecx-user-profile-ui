@@ -1,22 +1,22 @@
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { DoBootstrap, Injector, NgModule, inject, provideAppInitializer } from '@angular/core'
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
 import { RouterModule, Routes, Router } from '@angular/router'
-import { TranslateLoader, TranslateModule, MissingTranslationHandler } from '@ngx-translate/core'
+import { provideMissingTranslationHandler, provideTranslateLoader, provideTranslateService } from '@ngx-translate/core'
 
 import { AngularAcceleratorModule, providePortalDialogService } from '@onecx/angular-accelerator'
 import { AngularAuthModule } from '@onecx/angular-auth'
+import { AppStateService, ConfigurationService } from '@onecx/angular-integration-interface'
+import { SLOT_SERVICE, SlotService } from '@onecx/angular-remote-components'
 import {
-  createTranslateLoader,
   MultiLanguageMissingTranslationHandler,
+  OnecxTranslateLoader,
   providePermissionService,
-  provideThemeConfig,
   provideTranslationConnectionService,
   provideTranslationPathFromMeta
 } from '@onecx/angular-utils'
+import { provideThemeConfig } from '@onecx/angular-utils/theme/primeng'
 import { createAppEntrypoint, initializeRouter, startsWith } from '@onecx/angular-webcomponents'
-import { AppStateService, ConfigurationService } from '@onecx/angular-integration-interface'
-import { SLOT_SERVICE, SlotService } from '@onecx/angular-remote-components'
 
 import { Configuration } from './shared/generated'
 import { AppEntrypointComponent } from './app-entrypoint.component'
@@ -35,19 +35,7 @@ const routes: Routes = [
     AngularAcceleratorModule,
     AngularAuthModule,
     BrowserAnimationsModule,
-    RouterModule.forRoot(routes),
-    TranslateModule.forRoot({
-      isolate: true,
-      loader: {
-        provide: TranslateLoader,
-        useFactory: createTranslateLoader,
-        deps: [HttpClient]
-      },
-      missingTranslationHandler: {
-        provide: MissingTranslationHandler,
-        useClass: MultiLanguageMissingTranslationHandler
-      }
-    })
+    RouterModule.forRoot(routes)
   ],
   providers: [
     LabelResolver,
@@ -64,7 +52,12 @@ const routes: Routes = [
     providePortalDialogService(),
     provideThemeConfig(),
     provideTranslationConnectionService(),
-    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/')
+    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
+    provideTranslateService({
+      defaultLanguage: 'en',
+      loader: provideTranslateLoader(OnecxTranslateLoader),
+      missingTranslationHandler: provideMissingTranslationHandler(MultiLanguageMissingTranslationHandler)
+    })
   ]
 })
 export class OneCXUserProfileModule implements DoBootstrap {

@@ -3,10 +3,13 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { By } from '@angular/platform-browser'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 import { of, throwError } from 'rxjs'
 
 import { ConfigurationService, UserService } from '@onecx/angular-integration-interface'
+import { provideAppStateServiceMock } from '@onecx/angular-integration-interface/mocks'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
+import { providePermissionService } from '@onecx/angular-utils'
 
 import { LocalAndTimezoneService } from './service/localAndTimezone.service'
 import { LocaleTimezoneComponent } from './locale-timezone.component'
@@ -22,41 +25,37 @@ describe('LocaleTimezoneComponent', () => {
   const configServiceSpy = jasmine.createSpyObj(ConfigurationService, ['getProperty'])
 
   const userServiceSpy = {
-    hasPermission: jasmine.createSpy('hasPermission').and.returnValue(true)
+    lang$: of('en', 'en'),
+    getPermissions: jasmine.createSpy('getPermissions').and.returnValue(of([])),
+    hasPermission: jasmine.createSpy('hasPermission').and.returnValue(Promise.resolve(true))
   }
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        LocaleTimezoneComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [LocaleTimezoneComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideAppStateServiceMock(),
+        providePermissionService(),
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
-      providers: [
-        provideHttpClientTesting(),
-        provideHttpClient(),
+        }),
         { provide: ConfigurationService, useValue: configServiceSpy },
         { provide: UserService, useValue: userServiceSpy },
         { provide: LOCALE_ID, useValue: 'de=DE' }
       ]
-    })
-      .overrideComponent(LocaleTimezoneComponent, {
-        set: {
-          template: '',
-          imports: []
-        }
-      })
-      .compileComponents()
+    }).compileComponents()
 
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     configServiceSpy.getProperty.and.returnValue(Promise.resolve('en, de'))
   }))
 
   beforeEach(() => {
     userServiceSpy.hasPermission.calls.reset()
-    userServiceSpy.hasPermission.and.returnValue(true)
+    userServiceSpy.hasPermission.and.returnValue(Promise.resolve(true))
     fixture = TestBed.createComponent(LocaleTimezoneComponent)
     component = fixture.componentInstance
     fixture.detectChanges()
@@ -98,13 +97,13 @@ describe('LocaleTimezoneComponent', () => {
     it('should fallback to default languages when getProperty throws', waitForAsync(async () => {
       const errorResponse = new Error('configuration failure')
       configServiceSpy.getProperty.and.returnValue(Promise.reject(errorResponse))
-      spyOn(console, 'error')
+      const consoleErrorSpy = spyOn(console, 'error')
 
       component.ngOnChanges()
       await fixture.whenStable()
 
       expect(component.localeSelectItems).toEqual(defaultLanguageItems)
-      expect(console.error).toHaveBeenCalledWith('getProperty TKIT_SUPPORTED_LANGUAGES', errorResponse)
+      expect(consoleErrorSpy).toHaveBeenCalledWith('getProperty TKIT_SUPPORTED_LANGUAGES', errorResponse)
     }))
   })
 
@@ -166,13 +165,7 @@ describe('LocaleTimezoneComponent Error', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        LocaleTimezoneComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [LocaleTimezoneComponent],
       schemas: [NO_ERRORS_SCHEMA],
       providers: [
         provideHttpClientTesting(),
