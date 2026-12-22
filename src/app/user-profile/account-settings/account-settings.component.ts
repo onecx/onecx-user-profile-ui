@@ -56,6 +56,7 @@ export class AccountSettingsComponent implements OnInit {
   public settings: Record<string, any> = {}
   public settingsInitial: Record<string, any> = {}
   public changePasswordSlotName = 'onecx-user-profile-change-password'
+  public readonly initialTab: string = this.route.snapshot.data['initialTab'] ?? '0'
   public personalInfo$ = this.userProfileService.getMyUserProfile().pipe(
     map((profile) => {
       this.prepareActionButtons()

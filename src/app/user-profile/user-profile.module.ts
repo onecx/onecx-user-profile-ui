@@ -24,6 +24,19 @@ const routes: Routes = [
     }
   },
   {
+    path: 'account/change-password',
+    component: AccountSettingsComponent,
+    pathMatch: 'full',
+    data: {
+      breadcrumb: 'BREADCRUMBS.SETTINGS',
+      breadcrumbFn: (data: any) => `${data.labeli18n}`,
+      initialTab: '2'
+    },
+    resolve: {
+      labeli18n: LabelResolver
+    }
+  },
+  {
     path: 'account',
     component: AccountSettingsComponent,
     pathMatch: 'full',

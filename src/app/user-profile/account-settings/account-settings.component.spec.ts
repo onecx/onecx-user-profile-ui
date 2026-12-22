@@ -28,7 +28,7 @@ const profile: UserProfile = {
 describe('AccountSettingsComponent', () => {
   let component: AccountSettingsComponent
   let fixture: ComponentFixture<AccountSettingsComponent>
-  const activatedRouteMock = {}
+  const activatedRouteMock = { snapshot: { data: {} } }
   const routerMock = {
     navigate: jasmine.createSpy('navigate')
   }
