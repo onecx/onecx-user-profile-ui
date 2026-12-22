@@ -11,7 +11,7 @@
     <div class="flex flex-column sm:flex-row flex-wrap column-gap-3 md:column-gap-4 lg:column-gap-5 row-gap-4">
       <div class="flex-1 flex flex-column row-gap-4">
         <div *ocxIfPermission="'USERPROFILE#VIEW'" class="flex-1">
-          <p-panel styleClass="surface-50">
+          <p-panel class="surface-50">
             <ng-template pTemplate="header">
               <h2 class="my-0 sm:mb-2 ml-1 w-full text-base">{{ 'USER_PROFILE.HEADER.BASIC' | translate }}</h2>
             </ng-template>
@@ -69,7 +69,7 @@
           </p-panel>
         </div>
         <div *ocxIfPermission="'PROFILE_PHONE#VIEW'" class="flex-1">
-          <p-panel styleClass="surface-50" formGroupName="phone">
+          <p-panel class="surface-50" formGroupName="phone">
             <ng-template pTemplate="header">
               <div class="sm:mb-2 ml-1 w-full flex flex-wrap justify-content-between align-items-center">
                 <h2 class="my-0 text-base">{{ 'USER_PROFILE.HEADER.PHONE' | translate }}</h2>
@@ -160,7 +160,7 @@
       </div>
       <!-- AVATAR -->
       <div *ocxIfPermission="'PROFILE_AVATAR#VIEW'" class="flex-1" aria-hidden="true">
-        <p-panel styleClass="surface-50 h-full">
+        <p-panel class="surface-50 h-full">
           <ng-template pTemplate="header">
             <h2 class="my-0 sm:mb-2 ml-1 w-full text-base">Avatar</h2>
           </ng-template>
@@ -172,7 +172,7 @@
     <div class="flex flex-column sm:flex-row flex-wrap column-gap-3 md:column-gap-4 lg:column-gap-5 row-gap-4">
       <div *ocxIfPermission="'PROFILE_ADDRESS#VIEW'" class="flex-1">
         <!-- ADDRESS -->
-        <p-panel formGroupName="address" styleClass="surface-50">
+        <p-panel formGroupName="address" class="surface-50">
           <ng-template pTemplate="header">
             <div class="sm:mb-2 ml-1 w-full flex flex-row flex-wrap justify-content-between align-items-center">
               <h2 class="my-0 text-base">{{ 'USER_PROFILE.HEADER.ADDRESS' | translate }}</h2>
@@ -296,7 +296,7 @@
             <p-floatlabel variant="on">
               <p-select
                 id="up_personal_info_address_country"
-                styleClass="w-full min-w-15rem"
+                class="w-full min-w-15rem"
                 [ngClass]="{ 'p-inputwrapper-filled': !!formGroup.get('address.country')?.value }"
                 formControlName="country"
                 [options]="countries"
@@ -317,7 +317,7 @@
 
       <!-- INTERNAL -->
       <div *ocxIfPermission="'PROFILE_IDM#VIEW'" class="flex-1">
-        <p-panel styleClass="surface-50 h-full">
+        <p-panel class="surface-50 h-full">
           <ng-template pTemplate="header">
             <h2 class="my-0 sm:mb-2 ml-1 w-full text-base">{{ 'USER_PROFILE.HEADER.INTERNAL' | translate }}</h2>
             <p-button pRipple icon="pi pi-pencil" variant="text" class="invisible"></p-button>
