@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
@@ -99,8 +98,7 @@ describe('ProfileSearchComponent', () => {
         { provide: PortalMessageService, useValue: msgServiceSpy },
         { provide: UserService, useValue: mockUserService },
         { provide: PortalDialogService, useValue: mockDialogService }
-      ],
-      schemas: [NO_ERRORS_SCHEMA]
+      ]
     })
       .overrideComponent(ProfileSearchComponent, {
         set: {

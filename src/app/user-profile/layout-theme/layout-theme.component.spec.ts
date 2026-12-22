@@ -1,6 +1,5 @@
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { TranslateService } from '@ngx-translate/core'
 
@@ -34,7 +33,6 @@ describe('LayoutThemeComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [LayoutThemeComponent],
-      schemas: [NO_ERRORS_SCHEMA],
       providers: [
         provideHttpClientTesting(),
         provideHttpClient(),

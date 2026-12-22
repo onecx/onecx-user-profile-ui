@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed, fakeAsync, waitForAsync } from '@angular/core/testing'
 import { Location } from '@angular/common'
 import { provideHttpClient } from '@angular/common/http'
@@ -43,7 +42,6 @@ describe('AccountSettingsComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [AccountSettingsComponent],
-      schemas: [NO_ERRORS_SCHEMA],
       providers: [
         provideHttpClientTesting(),
         provideHttpClient(),

@@ -1,4 +1,3 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
@@ -31,7 +30,6 @@ describe('PrivacyComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [PrivacyComponent],
-      schemas: [NO_ERRORS_SCHEMA],
       providers: [
         provideHttpClientTesting(),
         provideHttpClient(),

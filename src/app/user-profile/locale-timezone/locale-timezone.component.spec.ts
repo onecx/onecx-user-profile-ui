@@ -1,4 +1,4 @@
-import { LOCALE_ID, NO_ERRORS_SCHEMA } from '@angular/core'
+import { LOCALE_ID } from '@angular/core'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
@@ -166,7 +166,6 @@ describe('LocaleTimezoneComponent Error', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [LocaleTimezoneComponent],
-      schemas: [NO_ERRORS_SCHEMA],
       providers: [
         provideHttpClientTesting(),
         provideHttpClient(),
