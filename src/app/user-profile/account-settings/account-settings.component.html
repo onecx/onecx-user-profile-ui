@@ -75,12 +75,9 @@
               <ocx-slot [name]="changePasswordSlotName"> </ocx-slot>
             </div>
           } @else {
-            <p-message
-              id="ps_change_password_error_message"
-              severity="info"
-              styleClass="m-3 max-w-30rem"
-              [text]="'PASSWORD.NOT_AVAILABLE' | translate"
-            ></p-message>
+            <p-message id="ps_change_password_error_message" severity="info" styleClass="m-3 max-w-30rem">{{
+              'PASSWORD.NOT_AVAILABLE' | translate
+            }}</p-message>
           }
         </p-tabpanel>
       </p-tabpanels>

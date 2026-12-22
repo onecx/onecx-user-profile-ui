@@ -5,14 +5,12 @@
         id="up_user_permissions_loading"
         severity="info"
         styleClass="w-full flex flex-row justify-content-start"
-        [text]="'ACTIONS.GENERAL.LOADING' | translate"
-      ></p-message>
+        >{{ 'ACTIONS.GENERAL.LOADING' | translate }}</p-message
+      >
     </ng-template>
   </ocx-slot>
 } @else {
-  <p-message
-    id="up_user_permissions_error_message"
-    severity="info"
-    [text]="'USER_PROFILE.MSG.SLOT_NOT_DEFINED_ADMIN' | translate"
-  ></p-message>
+  <p-message id="up_user_permissions_error_message" severity="info">{{
+    'USER_PROFILE.MSG.SLOT_NOT_DEFINED_ADMIN' | translate
+  }}</p-message>
 }

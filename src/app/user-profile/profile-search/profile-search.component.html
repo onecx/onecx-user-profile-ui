@@ -71,10 +71,10 @@
 
   <ocx-content class="ocx-content">
     @if (loading) {
-      <p-message severity="info" [text]="'ACTIONS.GENERAL.LOADING' | translate"></p-message>
+      <p-message severity="info">{{ 'ACTIONS.GENERAL.LOADING' | translate }}</p-message>
     }
     @if (exceptionKey) {
-      <p-message severity="error" [text]="exceptionKey | translate"></p-message>
+      <p-message severity="error">{{ exceptionKey | translate }}</p-message>
     } @else {
       <ocx-interactive-data-view
         id="up_search_table"

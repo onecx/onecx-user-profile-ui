@@ -1,10 +1,7 @@
 @if (exceptionKey) {
-  <p-message
-    id="up_personal_info_exception"
-    severity="error"
-    styleClass="m-3"
-    [text]="exceptionKey | translate"
-  ></p-message>
+  <p-message id="up_personal_info_exception" severity="error" styleClass="m-3"
+    >{{ exceptionKey | translate }}
+  </p-message>
 } @else {
   <div
     [formGroup]="formGroup"
