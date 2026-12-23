@@ -69,8 +69,9 @@
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
-              "outputHashing": "all",
-              "extraWebpackConfig": "webpack.prod.config.js"
+              "extractLicenses": false,
+              "extraWebpackConfig": "webpack.prod.config.js",
+              "outputHashing": "all"
             }
           },
           "defaultConfiguration": "production"

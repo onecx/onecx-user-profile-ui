@@ -1,12 +1,12 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, fakeAsync, flushMicrotasks, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 import { of } from 'rxjs'
 import * as countriesInfo from 'i18n-iso-countries'
 
 import { PortalMessageService, UserService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { PhoneType, UserProfile, UserPerson } from 'src/app/shared/generated'
 import { PersonalDataComponent } from './personal-data.component'
@@ -63,17 +63,14 @@ describe('PersonalDataComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        PersonalDataComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [PersonalDataComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: PortalMessageService, useValue: messageServiceMock },
         { provide: UserService, useValue: userServiceSpy }
       ]
@@ -86,6 +83,8 @@ describe('PersonalDataComponent', () => {
       })
       .compileComponents()
 
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     userServiceSpy.hasPermission.and.returnValue(true)
 
     countriesInfoMock.getNames.and.returnValue({

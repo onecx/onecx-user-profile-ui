@@ -1,19 +1,20 @@
 import { NgModule } from '@angular/core'
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { provideAnimations } from '@angular/platform-browser/animations'
 import { RouterModule, Routes } from '@angular/router'
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core'
+import { provideMissingTranslationHandler, provideTranslateLoader, provideTranslateService } from '@ngx-translate/core'
 
 import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
-import { StandaloneShellModule, provideStandaloneProviders } from '@onecx/angular-standalone-shell'
 import { AngularAuthModule } from '@onecx/angular-auth'
+import { StandaloneShellModule, provideStandaloneProviders } from '@onecx/angular-standalone-shell'
+import { APP_CONFIG } from '@onecx/angular-integration-interface'
 import {
-  createTranslateLoader,
+  MultiLanguageMissingTranslationHandler,
+  OnecxTranslateLoader,
   providePermissionService,
-  provideThemeConfig,
   provideTranslationPathFromMeta
 } from '@onecx/angular-utils'
-import { APP_CONFIG } from '@onecx/angular-integration-interface'
+import { provideThemeConfig } from '@onecx/angular-utils/theme/primeng'
 
 import { environment } from 'src/environments/environment'
 import { AppComponent } from './app.component'
@@ -33,11 +34,7 @@ const routes: Routes = [
       initialNavigation: 'enabledBlocking',
       enableTracing: false
     }),
-    StandaloneShellModule,
-    TranslateModule.forRoot({
-      isolate: true,
-      loader: { provide: TranslateLoader, useFactory: createTranslateLoader, deps: [HttpClient] }
-    })
+    StandaloneShellModule
   ],
   providers: [
     { provide: APP_CONFIG, useValue: environment },
@@ -46,7 +43,12 @@ const routes: Routes = [
     providePermissionService(),
     provideStandaloneProviders(),
     provideThemeConfig(),
-    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/')
+    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
+    provideTranslateService({
+      defaultLanguage: 'en',
+      loader: provideTranslateLoader(OnecxTranslateLoader),
+      missingTranslationHandler: provideMissingTranslationHandler(MultiLanguageMissingTranslationHandler)
+    })
   ]
 })
 export class AppModule {}

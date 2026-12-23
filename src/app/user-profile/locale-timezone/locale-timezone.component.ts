@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, OnInit, OnChanges, Output, ChangeDetectionStrategy } from '@angular/core'
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  inject,
+  Input,
+  OnChanges,
+  OnInit,
+  Output
+} from '@angular/core'
 import { DatePipe, UpperCasePipe } from '@angular/common'
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms'
 import { TranslateModule } from '@ngx-translate/core'
@@ -38,6 +47,10 @@ type SelectTimeZone = { label: string; value: string; utc: string; factor: strin
   styleUrls: ['./locale-timezone.component.scss']
 })
 export class LocaleTimezoneComponent implements OnInit, OnChanges {
+  private readonly localAndTimezoneService = inject(LocalAndTimezoneService)
+  private readonly configService = inject(ConfigurationService)
+  private readonly userService = inject(UserService)
+
   @Input() public localeInput: string | undefined
   @Input() public timezoneInput: string | undefined
   @Output() public localeChange = new EventEmitter<string>()
@@ -57,11 +70,7 @@ export class LocaleTimezoneComponent implements OnInit, OnChanges {
   public timezoneExample = ''
   public timezoneExampleDate = new Date()
 
-  constructor(
-    private readonly localAndTimezoneService: LocalAndTimezoneService,
-    private readonly configService: ConfigurationService,
-    private readonly userService: UserService
-  ) {
+  constructor() {
     this.loadTimezones()
     this.formGroup = new FormGroup({
       timezone: new FormControl(null),

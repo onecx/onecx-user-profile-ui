@@ -1,11 +1,11 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
+import { TranslateService } from '@ngx-translate/core'
 import { of, throwError } from 'rxjs'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { PhoneType, UserPerson, UserProfile, UserProfileAdminAPIService } from 'src/app/shared/generated'
 import { PersonalDataAdminComponent } from './personal-data-admin.component'
@@ -61,17 +61,14 @@ describe('PersonalDataAdminComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        PersonalDataAdminComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('/src/assets/i18n/de.json'),
-          en: require('/src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [PersonalDataAdminComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: PortalMessageService, useValue: messageServiceMock },
         { provide: UserProfileAdminAPIService, useValue: adminServiceSpy }
       ]
@@ -83,6 +80,9 @@ describe('PersonalDataAdminComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     adminServiceSpy.getUserProfile.and.returnValue(of(defaultProfile as UserProfile))
   }))
 

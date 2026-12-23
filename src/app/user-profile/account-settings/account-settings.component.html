@@ -10,7 +10,7 @@
   }
 
   <ocx-content class="ocx-content">
-    <p-tabs [lazy]="false" value="0">
+    <p-tabs [lazy]="false" [value]="initialTab">
       <p-tablist>
         <p-tab
           value="0"
@@ -75,12 +75,9 @@
               <ocx-slot [name]="changePasswordSlotName"> </ocx-slot>
             </div>
           } @else {
-            <p-message
-              id="ps_change_password_error_message"
-              severity="info"
-              styleClass="m-3 max-w-30rem"
-              [text]="'PASSWORD.NOT_AVAILABLE' | translate"
-            ></p-message>
+            <p-message id="ps_change_password_error_message" severity="info" styleClass="m-3 max-w-30rem">{{
+              'PASSWORD.NOT_AVAILABLE' | translate
+            }}</p-message>
           }
         </p-tabpanel>
       </p-tabpanels>

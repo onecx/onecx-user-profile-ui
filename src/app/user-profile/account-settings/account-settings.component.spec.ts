@@ -1,13 +1,13 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed, fakeAsync, waitForAsync } from '@angular/core/testing'
 import { Location } from '@angular/common'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ActivatedRoute, Router } from '@angular/router'
+import { TranslateService } from '@ngx-translate/core'
 import { of, throwError } from 'rxjs'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { ColorScheme, MenuMode, UserProfile, UserProfileAPIService } from 'src/app/shared/generated'
 import { AccountSettingsComponent } from './account-settings.component'
@@ -28,7 +28,7 @@ const profile: UserProfile = {
 describe('AccountSettingsComponent', () => {
   let component: AccountSettingsComponent
   let fixture: ComponentFixture<AccountSettingsComponent>
-  const activatedRouteMock = {}
+  const activatedRouteMock = { snapshot: { data: {} } }
   const routerMock = {
     navigate: jasmine.createSpy('navigate')
   }
@@ -41,17 +41,14 @@ describe('AccountSettingsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        AccountSettingsComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('src/assets/i18n/de.json'),
-          en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [AccountSettingsComponent],
       providers: [
         provideHttpClientTesting(),
         provideHttpClient(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: UserProfileAPIService, useValue: userProfileServiceSpy },
         { provide: PortalMessageService, useValue: msgServiceSpy },
         { provide: ActivatedRoute, useValue: activatedRouteMock },
@@ -66,6 +63,9 @@ describe('AccountSettingsComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
   }))
 
   beforeEach(() => {

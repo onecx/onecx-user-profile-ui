@@ -1,11 +1,11 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
+import { TranslateService } from '@ngx-translate/core'
 import { of, throwError } from 'rxjs'
-import { TranslateTestingModule } from 'ngx-translate-testing'
 
 import { PortalMessageService } from '@onecx/angular-integration-interface'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { UserProfileAdminAPIService } from 'src/app/shared/generated'
 import { ProfileDeleteComponent } from './profile-delete.component'
@@ -26,17 +26,14 @@ describe('ProfileDeleteComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        ProfileDeleteComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('/src/assets/i18n/de.json'),
-          en: require('/src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
+      imports: [ProfileDeleteComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: PortalMessageService, useValue: messageServiceMock },
         { provide: UserProfileAdminAPIService, useValue: adminServiceSpy }
       ]
@@ -48,6 +45,9 @@ describe('ProfileDeleteComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
   })
 
   beforeEach(() => {

@@ -1,9 +1,10 @@
 import { TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
 import { ReplaySubject } from 'rxjs'
 
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { REMOTE_COMPONENT_CONFIG, RemoteComponentConfig } from '@onecx/angular-utils'
 
 import { UserAvatarAPIService } from 'src/app/shared/generated'
@@ -23,22 +24,21 @@ describe('OneCXAvatarImageComponent', () => {
   beforeEach(() => {
     baseUrlSubject = new ReplaySubject<RemoteComponentConfig>(1)
     TestBed.configureTestingModule({
-      declarations: [],
-      imports: [
-        OneCXAvatarImageComponent,
-        TranslateTestingModule.withTranslations({
-          de: require('/src/assets/i18n/de.json'),
-          en: require('/src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
+      imports: [OneCXAvatarImageComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideTranslateTestingService({
+          de: require('src/assets/i18n/de.json'),
+          en: require('src/assets/i18n/en.json')
+        }),
         { provide: REMOTE_COMPONENT_CONFIG, useValue: baseUrlSubject },
         { provide: UserAvatarAPIService, useValue: userAvatarAPIServiceSpy }
       ]
     }).compileComponents()
 
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
     baseUrlSubject.next({ baseUrl: 'base_url' } as RemoteComponentConfig)
   })
 

@@ -1,7 +1,7 @@
 <div [formGroup]="formGroup" class="sm:pt-2 pb-2 sm:pb-3 px-3">
   <h2 class="mt-2 mb-3 text-base">{{ 'PRIVACY_SETTINGS.HIDE_MY_PROFILE' | translate }}</h2>
   <div class="flex flex-wrap justify-content-start align-items-center row-gap-1">
-    <p-inputSwitch
+    <p-toggleswitch
       inputId="up_privacy_settings_hide_my_profile"
       formControlName="hideMyProfile"
       (onChange)="savePrivacySettings()"
@@ -9,7 +9,7 @@
       [pTooltip]="'PRIVACY_SETTINGS.HIDE_MY_PROFILE.TOOLTIP' | translate"
       tooltipPosition="top"
       tooltipEvent="hover"
-    ></p-inputSwitch>
+    ></p-toggleswitch>
 
     @if (changedPrivacySettings) {
       <p-button

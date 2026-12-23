@@ -1,8 +1,9 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core'
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { TranslateTestingModule } from 'ngx-translate-testing'
+import { TranslateService } from '@ngx-translate/core'
+
+import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { UserPermissionsAdminComponent } from './user-permissions-admin.component'
 
@@ -12,15 +13,15 @@ describe('UserPermissionsAdminComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [
-        UserPermissionsAdminComponent,
-        TranslateTestingModule.withTranslations({
+      imports: [UserPermissionsAdminComponent],
+      providers: [
+        provideHttpClientTesting(),
+        provideHttpClient(),
+        provideTranslateTestingService({
           de: require('src/assets/i18n/de.json'),
           en: require('src/assets/i18n/en.json')
-        }).withDefaultLanguage('en')
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
-      providers: [provideHttpClientTesting(), provideHttpClient()]
+        })
+      ]
     })
       .overrideComponent(UserPermissionsAdminComponent, {
         set: {
@@ -29,6 +30,9 @@ describe('UserPermissionsAdminComponent', () => {
         }
       })
       .compileComponents()
+
+    const translate = TestBed.inject(TranslateService)
+    translate.setFallbackLang('en')
   }))
 
   beforeEach(() => {
